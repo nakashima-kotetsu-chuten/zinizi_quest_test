@@ -1,0 +1,17 @@
+{
+    "id": "002",
+    "name": "ゾンの助",
+    "description": "友達思いが取柄です",
+    "image": "https://example.com/image.png",
+    "level": 1,
+    "power": 2,
+    "management": 3,
+    "goodness": 10,
+    "vector": 10,
+    "growth": {
+        "flex": 5,
+        "value": 5
+    },
+    "health": 80,
+    "evaluation": 25
+}

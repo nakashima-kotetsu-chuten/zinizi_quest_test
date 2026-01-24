@@ -1,0 +1,17 @@
+{
+    "id": "001",
+    "name": "スケロウ",
+    "description": "まだまだ希望に満ち溢れた瞳を持っている",
+    "image": "https://example.com/image.png",
+    "level": 1,
+    "power": 3,
+    "management": 2,
+    "goodness": 0,
+    "vector": 0,
+    "growth": {
+        "flex": 100,
+        "value": 5
+    },
+    "health": 100,
+    "evaluation": 25
+}

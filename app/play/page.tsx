@@ -1,0 +1,71 @@
+'use client';
+
+import { Area } from "@/types/area"
+import { ResourceType, GoldType, ManaType, HumanType } from "@/types/resource"
+import { useAreaListStore } from "@/store/area_list"
+import { useCardListStore } from "@/store/card_list"
+import { useResourceStore } from "@/store/resource"
+import { useCounterStore } from "@/store/counter"
+import AreaUi from "@/components/ui/area";
+import CardListUi from "@/components/ui/card_list";
+import { CARD_LIST } from "@/types/card";
+import { pastTurn } from "@/utils/area";
+import ResourceUi from "@/components/ui/resource";
+
+
+export default function Home() {
+    const areaListState = useAreaListStore((state) => state.areaList)
+    const addArea = useAreaListStore((state) => state.addArea)
+    const cardListState = useCardListStore((state) => state.cardList)
+    const addCard = useCardListStore((state) => state.addCard)
+    const resources = useResourceStore((state) => state.resources)
+    const setResources = useResourceStore((state) => state.setResources)
+    const turn = useCounterStore((state) => state.turn)
+    const increaseTurn = useCounterStore((state) => state.increaseTurn)
+    const addTestArea = () => {
+        const areaIndex = areaListState.length
+        const resources = new Map<ResourceType, number>([
+            [GoldType, 5],
+            [ManaType, 2],
+            [HumanType, 10]
+        ]);
+        const area = new Area(
+            `Test Area ${areaIndex}`,
+            1, 5, 5, 0, resources
+        )
+        addArea(area)
+    }
+    const addTestCard = () => {
+        addCard(CARD_LIST[0])
+        addCard(CARD_LIST[1])
+        addCard(CARD_LIST[2])
+    }
+    const showState = () => {
+        console.log("areaListState", areaListState)
+        console.log("cardListState", cardListState)
+    }
+    const pastTurnAction = () => {
+        const reward = pastTurn(areaListState, cardListState)
+        console.log("reward", reward)
+        const newResources = new Map<ResourceType, number>(resources)
+        for (const [resource, value] of reward.entries()) {
+            newResources.set(resource, (newResources.get(resource) || 0) + value)
+        }
+        increaseTurn()
+        setResources(newResources)
+    }
+    return (
+        <div>
+            <button onClick={addTestCard}>Add Test Card</button>
+            <button onClick={addTestArea}>Add Test Area</button>
+            <button onClick={showState}>Show State</button>
+            <button onClick={pastTurnAction}>Past Turn</button>
+            <p>Turn: {turn}</p>
+            <ResourceUi resources={resources} />
+            <CardListUi />
+            {areaListState.map((area, index) => (
+                <AreaUi areaIndex={index} key={index}/>
+            ))}
+        </div>
+    );
+}

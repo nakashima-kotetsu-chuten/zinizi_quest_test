@@ -1,0 +1,17 @@
+{
+    "id": "003",
+    "name": "ナッシングマミー",
+    "description": "包帯で包まれたその素顔は誰もみたことがないらしい",
+    "image": "https://example.com/image.png",
+    "level": 3,
+    "power": 7,
+    "management": 15,
+    "goodness": 20,
+    "vector": -20,
+    "growth": {
+        "flex": 10,
+        "value": 5
+    },
+    "health": 60,
+    "evaluation": 10
+}
