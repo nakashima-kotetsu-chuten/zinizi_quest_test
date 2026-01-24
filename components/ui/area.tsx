@@ -3,11 +3,13 @@
 import React from "react";
 import { GoldType, ManaType, HumanType } from "@/types/resource"
 import { useAreaListStore } from "@/store/area_list";
+import { useCardListStore } from "@/store/card_list";
+import { useResourceStore } from "@/store/resource";
 import CardUi from "@/components/ui/card"
 import Button from "@/components/ui/button"
 import { getAreaManagement, getAreaPower } from "@/utils/area";
-import { useCardListStore } from "@/store/card_list";
 import ResourceUi from "@/components/ui/resource"
+import { HUMAN_UNIT_VALUE } from "@/types/balance_const"
 
 type AreaProps = {
   areaIndex: number;
@@ -17,6 +19,8 @@ const AreaUi: React.FC<AreaProps> = ({ areaIndex }) => {
     const area = useAreaListStore((state) => state.areaList[areaIndex])
     const updateArea = useAreaListStore((state) => state.updateArea)
     const cardList = useCardListStore((state) => state.cardList)
+    const resources = useResourceStore((state) => state.resources)
+    const setResources = useResourceStore((state) => state.setResources)
     return (
         <div
             style={{
@@ -56,6 +60,22 @@ const AreaUi: React.FC<AreaProps> = ({ areaIndex }) => {
 
             <p>
                 <strong>human:</strong> {area.human}
+                <Button onClick={() => {
+                    if (resources.get(HumanType) < HUMAN_UNIT_VALUE) {
+                        return
+                    }
+                    setResources(new Map(resources).set(HumanType, resources.get(HumanType) - HUMAN_UNIT_VALUE))
+                    area.human = area.human + HUMAN_UNIT_VALUE
+                    updateArea(areaIndex, area)
+                }}>[+]</Button>
+                <Button onClick={() => {
+                    if (area.human < HUMAN_UNIT_VALUE) {
+                        return
+                    }
+                    setResources(new Map(resources).set(HumanType, resources.get(HumanType) + HUMAN_UNIT_VALUE))
+                    area.human = area.human - HUMAN_UNIT_VALUE
+                    updateArea(areaIndex, area)
+                }}>[-]</Button>
             </p>
             
             <p>

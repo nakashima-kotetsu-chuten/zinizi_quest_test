@@ -11,7 +11,8 @@ import CardListUi from "@/components/ui/card_list";
 import { CARD_LIST } from "@/types/card";
 import { pastTurn } from "@/utils/area";
 import ResourceUi from "@/components/ui/resource";
-
+import { useEffect } from "react";
+import { HUMAN_UNIT_VALUE } from "@/types/balance_const"
 
 export default function Home() {
     const areaListState = useAreaListStore((state) => state.areaList)
@@ -54,6 +55,16 @@ export default function Home() {
         increaseTurn()
         setResources(newResources)
     }
+    const initResources = () => {
+        const newResources = new Map<ResourceType, number>(resources)
+        newResources.set(GoldType, 100)
+        newResources.set(ManaType, 0)
+        newResources.set(HumanType, HUMAN_UNIT_VALUE)
+        setResources(newResources)
+    }
+    useEffect(() => {
+        initResources();
+    }, [])
     return (
         <div>
             <button onClick={addTestCard}>Add Test Card</button>
