@@ -6,13 +6,13 @@ import { useAreaListStore } from "@/store/area_list"
 import { useCardListStore } from "@/store/card_list"
 import { useResourceStore } from "@/store/resource"
 import { useCounterStore } from "@/store/counter"
-import AreaUi from "@/components/ui/area";
 import CardListUi from "@/components/ui/card_list";
 import { CARD_LIST } from "@/types/card";
 import { pastTurn } from "@/utils/area";
 import ResourceUi from "@/components/ui/resource";
 import { useEffect } from "react";
 import { HUMAN_UNIT_VALUE } from "@/types/balance_const"
+import AreaListUi from "@/components/ui/area_list"
 
 export default function Home() {
     const areaListState = useAreaListStore((state) => state.areaList)
@@ -74,9 +74,7 @@ export default function Home() {
             <p>Turn: {turn}</p>
             <ResourceUi resources={resources} />
             <CardListUi />
-            {areaListState.map((area, index) => (
-                <AreaUi areaIndex={index} key={index}/>
-            ))}
+            <AreaListUi />
         </div>
     );
 }

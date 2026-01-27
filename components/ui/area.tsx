@@ -23,14 +23,7 @@ const AreaUi: React.FC<AreaProps> = ({ areaIndex }) => {
     const setResources = useResourceStore((state) => state.setResources)
     return (
         <div
-            style={{
-                border: "1px solid #ccc",
-                borderRadius: 8,
-                padding: 16,
-                margin: 8,
-                background: "#fff",
-                minWidth: 200,
-            }}
+            className="border border-gray-300 rounded-md p-4 m-4 bg-white min-w-64"
         >
             <p>
                 <strong>name:</strong> {area.name}
