@@ -1,4 +1,4 @@
-import { Resources, BASE_RESOURCES } from "@/types/resource"
+import { Resources, BASE_RESOURCES, HumanType, GoldType, ManaType } from "@/types/resource"
 import { Card } from "@/types/card"
 import { ResourceType } from "@/types/resource"
 
@@ -8,6 +8,7 @@ const LEVEL_UP_UNIT_RANDOM = 0.2
 const LEVEL_UP_UNIT_VALUE = 20
 const POWER_SLOT_INIT = 3
 const MANAGEMENT_SLOT_INIT = 1
+const BASE_AREA_COST = new Map([[GoldType, 20], [ManaType, 5], [HumanType, 30]])
 
 
 export class Area {
@@ -95,4 +96,32 @@ export class Area {
         this.managementSlot.splice(index, 1)
         return card_index
     }
+}
+
+export const addAreaCost = (count: number): Resources => {
+    const cost = new Map<ResourceType, number>(BASE_AREA_COST)
+    for (const [key, value] of cost.entries()) {
+        cost.set(key, value * (count ** 2))
+    }
+    return cost
+}
+
+export const RandomArea = (name: string, level: number = 1): Area => {
+    const rewardValue = (Math.floor(Math.random() * 10) + 10)
+    const gold = Math.floor(Math.random() * rewardValue)
+    const mana = Math.floor(Math.random() * (rewardValue - gold))
+    const human = rewardValue - gold - mana
+
+    const area = new Area(
+        name,
+        1,
+        Math.floor(Math.random() * 10) + 1,
+        Math.floor(Math.random() * 10) + 1,
+        Math.floor(Math.random() * 10) + 1,
+        new Map([[GoldType, gold], [ManaType, mana], [HumanType, human]])
+    )
+    if (level > 1) {
+        area.level_up(level - 1)
+    }
+    return area
 }
