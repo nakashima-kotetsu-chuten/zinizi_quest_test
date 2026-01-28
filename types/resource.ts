@@ -23,3 +23,25 @@ export const BASE_RESOURCES: Resources = new Map<ResourceType, number>([
     [ManaType, 0],
     [HumanType, 0]
 ]);
+
+export function sumResources(resources1: Resources, resources2: Resources): Resources {
+    const newResources = new Map<ResourceType, number>(BASE_RESOURCES);
+    const keys = Array.from(resources1.keys()).concat(Array.from(resources2.keys()));
+    for (const key of keys) {
+        newResources.set(key, (resources1.get(key) ?? 0) + (resources2.get(key) ?? 0));
+    }
+    return newResources;
+}
+
+export function subtractResources(resources1: Resources, resources2: Resources): Resources {
+    const newResources = new Map<ResourceType, number>(BASE_RESOURCES);
+    const keys = Array.from(resources1.keys()).concat(Array.from(resources2.keys()));
+    for (const key of keys) {
+        newResources.set(key, (resources1.get(key) ?? 0) - (resources2.get(key) ?? 0));
+    }
+    return newResources;
+}
+
+export function checkSubtractResources(resources: Resources, cost: Resources): boolean {
+    return !Array.from(cost.keys()).some((key: ResourceType) => (resources.get(key) ?? 0) < (cost.get(key) ?? 0));
+}

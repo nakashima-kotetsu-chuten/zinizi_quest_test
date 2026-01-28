@@ -13,6 +13,7 @@ import ResourceUi from "@/components/ui/resource";
 import { useEffect } from "react";
 import { HUMAN_UNIT_VALUE } from "@/types/balance_const"
 import AreaListUi from "@/components/ui/area_list"
+import PlayerInfoUi from "@/components/ui/playerInfo"
 
 export default function Home() {
     const areaListState = useAreaListStore((state) => state.areaList)
@@ -67,6 +68,7 @@ export default function Home() {
     }, [])
     return (
         <div>
+            <PlayerInfoUi />
             <button onClick={addTestCard}>Add Test Card</button>
             <button onClick={addTestArea}>Add Test Area</button>
             <button onClick={showState}>Show State</button>
