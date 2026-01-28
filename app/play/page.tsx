@@ -76,7 +76,7 @@ export default function Home() {
             <button onClick={showState}>Show State</button>
             <button onClick={pastTurnAction}>Past Turn</button>
             <p>Turn: {turn}</p>
-            <ResourceUi resources={resources} />
+            <ResourceUi resources={resources} isShowAll={true} />
             <CardListUi />
             <AreaListUi />
         </div>
