@@ -1,20 +1,69 @@
 'use client';
 
-import React from "react";
+import React, { useState } from "react";
 import { Card } from "@/types/card"
-import { useState } from "react"
-import { useCardListStore } from "@/store/card_list"
-import { useAreaListStore } from "@/store/area_list"
+import { useCardListStore, CardListStore } from "@/store/card_list";
+import { useAreaListStore, AreaListStore } from "@/store/area_list";
 
 type CardProps = {
-  cardIndex: number;
-  isAddToArea?: boolean;
+  card: Card;
 };
 
-const CardUi: React.FC<CardProps> = ({ cardIndex, isAddToArea = false }) => {
-    const card = useCardListStore((state) => state.cardList[cardIndex])
-    const areaListState = useAreaListStore((state) => state.areaList)
-    const updateArea = useAreaListStore((state) => state.updateArea)
+export const CardUi: React.FC<CardProps> = ({ card }: CardProps) => {
+    return (
+        <div
+            style={{
+                border: "1px solid #ccc",
+                borderRadius: 8,
+                padding: 16,
+                margin: 8,
+                background: "#fff",
+                minWidth: 200,
+            }}
+        >
+            <h3>{card?.name}</h3>
+            {/* <p>
+                <strong>image:</strong> {card?.image}
+            </p>            
+            <p>
+                <strong>description:</strong> {card?.description}
+            </p>             */}
+            <p>
+                <strong>level:</strong> {card?.level}
+            </p>            
+            <p>
+                <strong>power:</strong> {card?.power}
+            </p>            
+            <p>
+                <strong>management:</strong> {card?.management}
+            </p>            
+            <p>
+                <strong>goodness:</strong> {card?.goodness}
+            </p>            
+            <p>
+                <strong>vector:</strong> {card?.vector}
+            </p>            
+            <p>
+                <strong>health:</strong> {card?.health}
+            </p>
+            {/* this.growth = growth;
+
+            this.id = id;
+            this.evaluation = evaluation; */}
+        </div>
+    );
+};
+
+
+type ListCardProps = {
+    cardIndex: number;
+    isAddToArea?: boolean;
+};
+
+export const ListCardUi: React.FC<ListCardProps> = ({ cardIndex, isAddToArea = false }: ListCardProps) => {
+    const card = useCardListStore((state: CardListStore) => state.cardList[cardIndex])
+    const areaListState = useAreaListStore((state: AreaListStore) => state.areaList)
+    const updateArea = useAreaListStore((state: AreaListStore) => state.updateArea)
     const [areaIndex, setAreaIndex] = useState(0)
     const [slotType, setSlotType] = useState("power")
 

@@ -1,26 +1,26 @@
 'use client';
 
-import React from "react";
+import React, { useState } from "react";
 import { GoldType, ManaType, HumanType, ResourceType } from "@/types/resource"
-import { useAreaListStore } from "@/store/area_list";
-import { useCardListStore } from "@/store/card_list";
-import { useResourceStore } from "@/store/resource";
-import CardUi from "@/components/ui/card"
+import { useAreaListStore, AreaListStore } from "@/store/area_list";
+import { useCardListStore, CardListStore } from "@/store/card_list";
+import { useResourceStore, ResourceStore } from "@/store/resource";
 import Button from "@/components/ui/button"
 import { getAreaManagement, getAreaPower } from "@/utils/area";
 import ResourceUi from "@/components/ui/resource"
 import { HUMAN_UNIT_VALUE } from "@/types/balance_const"
+import { ListCardUi } from "@/components/ui/card"
 
 type AreaProps = {
   areaIndex: number;
 };
 
-const AreaUi: React.FC<AreaProps> = ({ areaIndex }) => {
-    const area = useAreaListStore((state) => state.areaList[areaIndex])
-    const updateArea = useAreaListStore((state) => state.updateArea)
-    const cardList = useCardListStore((state) => state.cardList)
-    const resources = useResourceStore((state) => state.resources)
-    const setResources = useResourceStore((state) => state.setResources)
+const AreaUi: React.FC<AreaProps> = ({ areaIndex }: AreaProps) => {
+    const area = useAreaListStore((state: AreaListStore) => state.areaList[areaIndex])
+    const updateArea = useAreaListStore((state: AreaListStore) => state.updateArea)
+    const cardList = useCardListStore((state: CardListStore) => state.cardList)
+    const resources = useResourceStore((state: ResourceStore) => state.resources)
+    const setResources = useResourceStore((state: ResourceStore) => state.setResources)
     return (
         <div
             className="border border-gray-300 rounded-md p-4 m-4 bg-white min-w-64"
@@ -77,7 +77,7 @@ const AreaUi: React.FC<AreaProps> = ({ areaIndex }) => {
             <div>
                 {area.powerSlot.map((cardIndex, index) => (
                     <div key={index}>
-                        <CardUi cardIndex={cardIndex} key={index} />
+                        <ListCardUi cardIndex={cardIndex} key={index} />
                         <Button onClick={() => {
                             area.removePowerSlot(index)
                             console.log("remove powerSlot", area)
@@ -93,7 +93,7 @@ const AreaUi: React.FC<AreaProps> = ({ areaIndex }) => {
             <div>
                 {area.managementSlot.map((cardIndex, index) => (
                     <div key={index}>
-                        <CardUi cardIndex={cardIndex} key={index} />
+                        <ListCardUi cardIndex={cardIndex} key={index} />
                         <Button onClick={() => {
                             area.removeManagementSlot(index)
                             console.log("remove managementSlot", area)

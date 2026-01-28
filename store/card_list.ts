@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { Card } from "@/types/card";
 
-interface CardListStore {
+export interface CardListStore {
   cardList: Card[];
   addCard: (card: Card) => void;
   removeCard: (index: number) => void;

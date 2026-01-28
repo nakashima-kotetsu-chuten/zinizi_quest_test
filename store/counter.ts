@@ -1,12 +1,12 @@
 // src/store/useCounterStore.ts
 import { create } from "zustand";
 
-interface CounterStore {
+export interface CounterStore {
   turn: number;
   increaseTurn: () => void;
 }
 
 export const useCounterStore = create<CounterStore>((set) => ({
   turn: 0, // 管理したい状態
-  increaseTurn: () => set((state) => ({ turn: state.turn + 1 })), // アクション1
+  increaseTurn: () => set((state: CounterStore) => ({ turn: state.turn + 1 })), // アクション1
 }));

@@ -1,7 +1,7 @@
 import { LEVEL_TABLE, LevelTableItem } from "@/types/level";
 import { create } from "zustand";
 
-interface PlayerStore {
+export interface PlayerStore {
   level: number;
   levelInfo: LevelTableItem | undefined;
   addLevel: () => void;

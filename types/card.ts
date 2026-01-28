@@ -2,15 +2,17 @@ import Card001 from "@/public/datas/cards/001.json"
 import Card002 from "@/public/datas/cards/002.json"
 import Card003 from "@/public/datas/cards/003.json"
 import { Area } from "@/types/area";
+import { MAX_CARD_LEVEL } from "@/types/balance_const";
+import { Resources, GoldType } from "@/types/resource";
 
 export class Card {
     public readonly id: string;
     public readonly name: string;
     public readonly description: string;
     public readonly image: string;
-    public readonly level: number;
-    public readonly power: number;
-    public readonly management: number;
+    public level: number;
+    public power: number;
+    public management: number;
     public readonly goodness: number;
     public readonly vector: number;
     public readonly growth: CardGrouth;
@@ -52,6 +54,24 @@ export class Card {
     
     getManagement(area: Area): number {
         return this.management
+    }
+
+    getCost(): Resources {
+        return new Map([[GoldType, (2 ** this.level) * 5]]);
+    }
+
+    levelUp(power: number = 1, management: number = 1): void {
+        if (this.level >= MAX_CARD_LEVEL) {
+            return;
+        }
+        this.level++;
+        const outerValance = power / (power + management);
+        const innerValance = this.power / (this.power + this.management);
+        const valance = outerValance * (this.growth.flex / 100) + innerValance * ((100 - this.growth.flex) / 100);
+
+        console.log(this.growth.value, valance);
+        this.power += Math.floor(this.growth.value * valance);
+        this.management += Math.floor(this.growth.value * (1 - valance));
     }
 }
 

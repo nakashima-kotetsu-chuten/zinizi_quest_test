@@ -1,4 +1,5 @@
 import { GoldType, HumanType, ManaType, Resources } from "./resource";
+import { BASE_SHOP_RESET_COST } from "@/types/balance_const";
 
 export class LevelTableItem {
     public readonly level: number;
@@ -11,6 +12,14 @@ export class LevelTableItem {
         this.levelUpCost = levelUpCost;
         this.shopCardLevel = shopCardLevel;
         this.shopCardCount = shopCardCount;
+    }
+
+    getShopResetCost(): Resources {
+        let cost: Resources = new Map(BASE_SHOP_RESET_COST);
+        for (const key of cost.keys()) {
+            cost.set(key, (cost.get(key) ?? 0) * this.shopCardLevel ** 2);
+        }
+        return cost;
     }
 }
 

@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { Area } from "@/types/area";
 
-interface AreaListStore {
+export interface AreaListStore {
   areaList: Area[];
   addArea: (area: Area) => void;
   removeArea: (index: number) => void;
