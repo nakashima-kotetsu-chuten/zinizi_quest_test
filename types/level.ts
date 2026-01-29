@@ -17,7 +17,7 @@ export class LevelTableItem {
     getShopResetCost(): Resources {
         let cost: Resources = new Map(BASE_SHOP_RESET_COST);
         for (const key of cost.keys()) {
-            cost.set(key, (cost.get(key) ?? 0) * this.shopCardLevel * 10);
+            cost.set(key, (cost.get(key) ?? 0) * this.shopCardLevel * 2);
         }
         return cost;
     }

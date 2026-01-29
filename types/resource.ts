@@ -45,3 +45,11 @@ export function subtractResources(resources1: Resources, resources2: Resources):
 export function checkSubtractResources(resources: Resources, cost: Resources): boolean {
     return !Array.from(cost.keys()).some((key: ResourceType) => (resources.get(key) ?? 0) < (cost.get(key) ?? 0));
 }
+
+export function multiplyResources(resources: Resources, multiplier: number): Resources {
+    const newResources = new Map<ResourceType, number>(BASE_RESOURCES);
+    for (const [key, value] of resources.entries()) {
+        newResources.set(key, Math.floor(value * multiplier));
+    }
+    return newResources;
+}

@@ -5,11 +5,13 @@ import { useCardListStore, CardListStore } from "@/store/card_list"
 import { useShopStore, ShopStore } from "@/store/shop";
 import { usePlayerStore, PlayerStore } from "@/store/player";
 import { useResourceStore, ResourceStore } from "@/store/resource";
+import { useBalanceValueStore, BalanceValueStore } from "@/store/balance_value";
 import { Card } from "@/types/card";
-import { subtractResources, checkSubtractResources } from "@/types/resource";
+import { subtractResources, checkSubtractResources, multiplyResources } from "@/types/resource";
 import Button from "@/components/ui/button";
 import ResourceUi from "@/components/ui/resource";
 
+import { CounterStore, useCounterStore } from "@/store/counter"
 
 type ShopCardProps = {
     shopCardIndex: number;
@@ -81,17 +83,27 @@ export default function ShopCardListUi() {
     const playerLevelInfo = usePlayerStore((state: PlayerStore) => state.levelInfo)
     const resources = useResourceStore((state: ResourceStore) => state.resources)
     const setResources = useResourceStore((state: ResourceStore) => state.setResources)
+    const balanceValue = useBalanceValueStore((state: BalanceValueStore) => state.balanceValue)
+    const updateBalanceValue = useBalanceValueStore((state: BalanceValueStore) => state.updateBalanceValue)
+    const countShopReset = useBalanceValueStore((state: BalanceValueStore) => state.countShopReset)
+    const updateCountShopReset = useBalanceValueStore((state: BalanceValueStore) => state.updateCountShopReset)
+    const turn = useCounterStore((state: CounterStore) => state.turn)
 
     const resetShopCardAction = () => {
-        const shopResetCost = playerLevelInfo?.getShopResetCost()
+        let shopResetCost = (playerLevelInfo?.getShopResetCost())
         if (!shopResetCost) {
             return
         }
+        shopResetCost = multiplyResources(shopResetCost, balanceValue)
         if (!checkSubtractResources(resources, shopResetCost)) {
             return
         }
         setResources(subtractResources(resources, shopResetCost))
         resetShopCard(playerLevelInfo?.shopCardLevel ?? 0, playerLevelInfo?.shopCardCount ?? 0)
+        if (countShopReset < turn / 3) {
+            updateBalanceValue(balanceValue * 0.9)
+        }
+        updateCountShopReset(countShopReset + 1)
     }
 
     useEffect(() => {
@@ -106,7 +118,7 @@ export default function ShopCardListUi() {
             </div>
             <Button onClick={resetShopCardAction}>
                 <p>Reset Shop Card</p>
-                {playerLevelInfo && playerLevelInfo.getShopResetCost() && <ResourceUi resources={playerLevelInfo.getShopResetCost()} />}
+                {playerLevelInfo && playerLevelInfo.getShopResetCost() && <ResourceUi resources={multiplyResources(playerLevelInfo.getShopResetCost(), balanceValue)} />}
             </Button>
         </div>
     );
