@@ -8,13 +8,14 @@ import { useResourceStore } from "@/store/resource"
 import { useCounterStore } from "@/store/counter"
 import CardListUi from "@/components/ui/card_list";
 import { CARD_LIST } from "@/types/card";
-import { pastTurn } from "@/utils/area";
 import ResourceUi from "@/components/ui/resource";
+import { pastTurn } from "@/utils/area";
 import { useEffect } from "react";
 import { HUMAN_UNIT_VALUE } from "@/types/balance_const"
 import AreaListUi from "@/components/ui/area_list"
 import PlayerInfoUi from "@/components/ui/playerInfo"
 import ShopCardListUi from "@/components/ui/shop"
+import Button from "@/components/ui/button";
 
 export default function Home() {
     const areaListState = useAreaListStore((state) => state.areaList)
@@ -63,6 +64,7 @@ export default function Home() {
         newResources.set(ManaType, 0)
         newResources.set(HumanType, HUMAN_UNIT_VALUE)
         setResources(newResources)
+        addTestCard()
     }
     useEffect(() => {
         initResources();
@@ -70,13 +72,17 @@ export default function Home() {
     return (
         <div>
             <PlayerInfoUi />
-            <ShopCardListUi />
-            <button onClick={addTestCard}>Add Test Card</button>
-            <button onClick={addTestArea}>Add Test Area</button>
-            <button onClick={showState}>Show State</button>
-            <button onClick={pastTurnAction}>Past Turn</button>
-            <p>Turn: {turn}</p>
             <ResourceUi resources={resources} isShowAll={true} />
+            <ShopCardListUi />
+            {/* <button onClick={addTestCard}>Add Test Card</button>
+            <button onClick={addTestArea}>Add Test Area</button>
+            <button onClick={showState}>Show State</button> */}
+            <div className="border-2 border-gray-300 rounded-md p-2">
+                <Button onClick={pastTurnAction}>
+                    <p>Past Turn</p>
+                </Button>
+                <p>Turn: {turn}</p>
+            </div>
             <CardListUi />
             <AreaListUi />
         </div>

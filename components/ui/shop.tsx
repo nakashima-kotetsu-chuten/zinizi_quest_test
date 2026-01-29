@@ -98,14 +98,16 @@ export default function ShopCardListUi() {
         resetShopCard()
     }, [])
     return (
-        <div>
+        <div className="border-2 border-gray-300 rounded-md p-2">
             <div className="flex flex-wrap gap-2">
                 {shopCardListState.map((shopCard: Card, shopCardIndex: number): React.ReactNode => (
                     <ShopCardUi shopCard={shopCard} shopCardIndex={shopCardIndex} key={shopCardIndex}/>
                 ))}
             </div>
-            <Button onClick={resetShopCardAction}>Reset Shop Card</Button>
-            {playerLevelInfo && playerLevelInfo.getShopResetCost() && <ResourceUi resources={playerLevelInfo.getShopResetCost()} />}
+            <Button onClick={resetShopCardAction}>
+                <p>Reset Shop Card</p>
+                {playerLevelInfo && playerLevelInfo.getShopResetCost() && <ResourceUi resources={playerLevelInfo.getShopResetCost()} />}
+            </Button>
         </div>
     );
 }

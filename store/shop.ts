@@ -26,6 +26,9 @@ export const useShopStore = create<ShopStore>((set) => ({
         card.levelUp()
       }
     }
-    return { shopCardList: newShopCardList }
+    const shopCardList: Card[] = newShopCardList.map((card) => {
+      return new Card(card.id, card.name, card.description, card.image, card.level, card.power, card.management, card.goodness, card.vector, card.growth, card.health, card.evaluation)
+    })
+    return { shopCardList: shopCardList }
   }),
 }));

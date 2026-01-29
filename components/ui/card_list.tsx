@@ -21,7 +21,7 @@ export default function CardListUi() {
     return (
         <div className="flex flex-wrap gap-2">
             {cardIndexList.map((index: number) => (
-                <ListCardUi className="w-1/4" cardIndex={index} key={index} isAddToArea={true}/>
+                <ListCardUi className="w-1/4" cardIndex={index} key={index} isAddToArea={true} isLevelUp={true}/>
             ))}
         </div>
     );

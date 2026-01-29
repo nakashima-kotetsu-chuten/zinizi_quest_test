@@ -2,8 +2,14 @@
 
 import React, { useState } from "react";
 import { Card } from "@/types/card"
+import ResourceUi from "@/components/ui/resource";
+import { getCardLevelUpCost } from "@/types/card";
 import { useCardListStore, CardListStore } from "@/store/card_list";
 import { useAreaListStore, AreaListStore } from "@/store/area_list";
+import Button from "./button";
+import { checkSubtractResources, subtractResources } from "@/types/resource";
+import { useResourceStore } from "@/store/resource";
+import { ResourceStore } from "@/store/resource";
 
 type CardProps = {
   card: Card;
@@ -58,12 +64,16 @@ export const CardUi: React.FC<CardProps> = ({ card }: CardProps) => {
 type ListCardProps = {
     cardIndex: number;
     isAddToArea?: boolean;
+    isLevelUp?: boolean;
 };
 
-export const ListCardUi: React.FC<ListCardProps> = ({ cardIndex, isAddToArea = false }: ListCardProps) => {
+export const ListCardUi: React.FC<ListCardProps> = ({ cardIndex, isAddToArea = false, isLevelUp = false }: ListCardProps) => {
     const card = useCardListStore((state: CardListStore) => state.cardList[cardIndex])
     const areaListState = useAreaListStore((state: AreaListStore) => state.areaList)
     const updateArea = useAreaListStore((state: AreaListStore) => state.updateArea)
+    const resources = useResourceStore((state: ResourceStore) => state.resources)
+    const setResources = useResourceStore((state: ResourceStore) => state.setResources)
+    const updateCard = useCardListStore((state: CardListStore) => state.updateCard)
     const [areaIndex, setAreaIndex] = useState(0)
     const [slotType, setSlotType] = useState("power")
 
@@ -75,6 +85,16 @@ export const ListCardUi: React.FC<ListCardProps> = ({ cardIndex, isAddToArea = f
             area.setManagementSlot(cardIndex)
         }
         updateArea(areaIndex, area)
+    }
+
+    const levelUpAction = () => {
+        const cost = getCardLevelUpCost(card?.level)
+        if (checkSubtractResources(resources, cost)) {
+            subtractResources(resources, cost)
+            card?.levelUp()
+            setResources(subtractResources(resources, cost))
+            updateCard(cardIndex, card)
+        }
     }
     return (
         <div
@@ -96,7 +116,13 @@ export const ListCardUi: React.FC<ListCardProps> = ({ cardIndex, isAddToArea = f
             </p>             */}
             <p>
                 <strong>level:</strong> {card?.level}
-            </p>            
+            </p>
+            {isLevelUp && (
+                <div>
+                    <ResourceUi resources={getCardLevelUpCost(card?.level)} />
+                    <Button onClick={levelUpAction}>Level Up</Button>
+                </div>
+            )}
             <p>
                 <strong>power:</strong> {card?.power}
             </p>            

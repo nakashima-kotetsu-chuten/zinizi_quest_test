@@ -22,10 +22,12 @@ export default function PlayerInfoUi() {
     playerState.addLevel();
   };
   return (
-    <div>
+    <div className="border-2 border-gray-300 rounded-md p-2">
       <h1>{playerState.level} / {MAX_PLAYER_LEVEL}</h1>
-      <ResourceUi resources={playerState.levelInfo?.levelUpCost ?? new Map<ResourceType, number>()} />
-      <Button onClick={levelUp}>Level Up</Button>
+      <Button onClick={levelUp}>
+        <p>Level Up</p>
+        <ResourceUi resources={playerState.levelInfo?.levelUpCost ?? new Map<ResourceType, number>()} />
+      </Button>
     </div>
   );
 };

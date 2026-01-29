@@ -5,7 +5,7 @@ import { ResourceType } from "@/types/resource"
 const LEVEL_UP_REWARD_CONST = 0.8
 const LEVEL_UP_REWARD_VALUE = 20
 const LEVEL_UP_UNIT_RANDOM = 0.2
-const LEVEL_UP_UNIT_VALUE = 20
+const LEVEL_UP_UNIT_VALUE = 5
 const POWER_SLOT_INIT = 3
 const MANAGEMENT_SLOT_INIT = 1
 const BASE_AREA_COST = new Map([[GoldType, 20], [ManaType, 5], [HumanType, 30]])
@@ -62,6 +62,8 @@ export class Area {
                 remaining -= add;
             }
         }
+        this.powerSlotLimit += 1
+        this.managementSlotLimit += 1
     }
 
     getReward(power: number, management: number): Resources{
@@ -107,7 +109,7 @@ export const addAreaCost = (count: number): Resources => {
 }
 
 export const RandomArea = (name: string, level: number = 1): Area => {
-    const rewardValue = (Math.floor(Math.random() * 10) + 10)
+    const rewardValue = (Math.floor(Math.random() * 15) + 15)
     const gold = Math.floor(Math.random() * rewardValue)
     const mana = Math.floor(Math.random() * (rewardValue - gold))
     const human = rewardValue - gold - mana
@@ -118,10 +120,15 @@ export const RandomArea = (name: string, level: number = 1): Area => {
         Math.floor(Math.random() * 10) + 1,
         Math.floor(Math.random() * 10) + 1,
         Math.floor(Math.random() * 10) + 1,
-        new Map([[GoldType, gold], [ManaType, mana], [HumanType, human]])
+        new Map([[GoldType, gold + 2], [ManaType, mana + 1], [HumanType, human + 2]])
     )
     if (level > 1) {
         area.level_up(level - 1)
     }
     return area
+}
+
+export const getAreaLevelUpCost = (level: number): Resources => {
+    const gold = 5 * (level ** 2)
+    return new Map([[GoldType, gold]])
 }

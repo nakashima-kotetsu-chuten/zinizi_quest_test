@@ -3,7 +3,7 @@ import Card002 from "@/public/datas/cards/002.json"
 import Card003 from "@/public/datas/cards/003.json"
 import { Area } from "@/types/area";
 import { MAX_CARD_LEVEL } from "@/types/balance_const";
-import { Resources, GoldType } from "@/types/resource";
+import { Resources, GoldType, ManaType } from "@/types/resource";
 
 export class Card {
     public readonly id: string;
@@ -110,3 +110,9 @@ export const CARD_LIST: Card[] = [
 ].map((card) => {
     return importCardFromJson(JSON.stringify(card))
 })
+
+
+export const getCardLevelUpCost = (level: number): Resources => {
+    const mana = 2 * level
+    return new Map([[ManaType, mana]])
+}
